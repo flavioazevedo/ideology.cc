@@ -1,0 +1,1244 @@
+# CODEX HANDOVER: Build website for “Ideology, Constraint, Stability” research programme
+
+## 1. Overall task
+
+Build a polished, static academic research website for a multi-paper project currently organized around four related manuscripts:
+
+1. **Evolving Constraint in the American Public**
+2. **Measuring Ideology: Current Practices, Consequences, and Recommendations**
+3. **Boundless but Bundled: Modelling Quasi-Infinite Dimensions in Ideological Space**
+4. **The Substantive Basis of Ideological Identification and its Behavioral Consequences in the United States**
+
+The site should present these papers as part of a coherent research programme on **ideology, constraint, dimensionality, measurement, stability, and symbolic–operational correspondence**.
+
+The website should not look like a generic personal homepage. It should look like a serious academic project site: clean, sober, visually structured, and useful for scholars, reviewers, collaborators, funders, and potentially journalists.
+
+Working project title:
+
+> **Ideology, Constraint, Stability**
+
+Alternative subtitle:
+
+> **A research programme on how mass political belief systems are measured, structured, and transformed over time**
+
+The site should foreground the intellectual architecture connecting the papers, not merely list PDFs.
+
+---
+
+## 2. Important conceptual framing
+
+The site should communicate this programme-level thesis:
+
+> Mass ideology is neither a fixed, perfectly coherent latent trait nor an arbitrary collection of disconnected opinions. It is a historically evolving, partially bundled system of political beliefs whose empirical appearance depends on the issue domains sampled, the political environment in which attitudes are formed, and the level of abstraction at which researchers model it.
+
+The four papers should be positioned as complementary, not redundant:
+
+| Paper                                               | Role in the programme                                                                                                                                                                                                                                                                            |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Measuring Ideology**                              | Shows that researchers operationalize ideology in heterogeneous, often poorly reported, and only partially overlapping ways. This is the metascientific and measurement foundation.                                                                                                              |
+| **Boundless but Bundled**                           | Shows that operational ideology is dimensionally unstable as more policy items are included, but lower-order ideological dimensions remain positively correlated and can be modelled hierarchically. This is the dimensionality and modelling paper.                                             |
+| **Evolving Constraint**                             | Shows that mass political attitudes in the United States appear to have become more structured over time: more internally bundled, more symbolically anchored, and more temporally persistent. This is the historical-change paper and should be treated as the focal paper of the current site. |
+| **Substantive Basis of Ideological Identification** | Argues that ideological self-identification is not merely a symbolic identity detached from content; it is prevalent, stable, affectively meaningful, associated with policy attitudes, and predictive of political behavior. This is the symbolic ideology / identity-content bridge paper.     |
+
+Use this overarching synthesis throughout the site:
+
+> Ideology is historically contingent in content, multidimensional in manifestation, partially integrated in structure, and increasingly organized by the political system.
+
+Avoid overclaiming. The site should **not** claim that these papers prove that all citizens are deeply ideological, politically sophisticated, or perfectly consistent. The stronger and more accurate claim is systemic:
+
+> Political parties, elites, media environments, advocacy networks, and nationalized issue conflicts increasingly package previously separable issue positions into more recognizable ideological bundles.
+
+---
+
+## 3. Source files and expected assets
+
+The uploaded source PDFs are:
+
+* `/mnt/data/Evolving_constraint.pdf`
+* `/mnt/data/Measuring_Ideology_Jan_2026.pdf`
+* `/mnt/data/Boundless_but_bundled.pdf`
+* `/mnt/data/JMP_2021-03-03.pdf`
+
+Use these as source references for titles, abstracts, dates, author lists, and figures where possible.
+
+Do not assume final publication details. Use “Working paper”, “Draft manuscript”, or “Under development” where appropriate.
+
+Do not invent DOIs, journal names, OSF links, GitHub links, or preprint links. Use clear placeholders where necessary:
+
+* `DOI: forthcoming`
+* `Preprint: forthcoming`
+* `Data and code: forthcoming`
+* `Status: draft manuscript`
+
+If the PDFs are not available in the Codex runtime, create the site with the metadata and text provided in this handover and leave the PDF download links as placeholders.
+
+Recommended asset handling:
+
+* Put PDFs in `public/papers/` if available.
+* Put extracted figures in `public/figures/`.
+* Put logos or icons in `public/assets/`.
+* If extracting figures from PDFs is straightforward, extract selected key figures as PNG or SVG. If not, create designed placeholder figure cards rather than blocking the build.
+
+---
+
+## 4. Technical implementation preference
+
+First inspect the repository. If there is already a stack, preserve it.
+
+If starting from scratch, use one of these approaches:
+
+### Preferred
+
+**Astro + TypeScript + Markdown content collections**
+
+Reasons:
+
+* Static, fast, maintainable.
+* Good for academic project sites.
+* Easy deployment to GitHub Pages, Netlify, or Vercel.
+* Content can be stored as Markdown/MDX.
+* Minimal client-side JavaScript.
+
+### Acceptable alternative
+
+**Plain static HTML/CSS/JS**
+
+Use this if the repo is extremely simple or deployment constraints are unknown.
+
+### Avoid unless already present
+
+Do not introduce a heavy Next.js/React app unless the repo already uses React or there is a clear need for it. This site does not require a complex application framework.
+
+---
+
+## 5. Public/private release caution
+
+Because these papers appear to be drafts and some contain working claims, the site should default to a cautious pre-release configuration.
+
+Implement a site-level setting, for example:
+
+```ts
+const PUBLIC_RELEASE = false;
+```
+
+When `PUBLIC_RELEASE = false`:
+
+* Add `<meta name="robots" content="noindex,nofollow">`
+* Add a `robots.txt` that discourages indexing.
+* Display a small banner:
+  “Draft research site. Manuscripts and links are under development.”
+
+When `PUBLIC_RELEASE = true`:
+
+* Remove noindex.
+* Hide the draft banner.
+* Allow normal indexing.
+
+Do not make the site appear as if papers are formally published unless metadata explicitly says so.
+
+---
+
+## 6. Site structure
+
+Build the following pages.
+
+### 6.1 Home page: `/`
+
+Purpose: introduce the research programme and orient visitors.
+
+Sections:
+
+1. **Hero**
+
+   * Title: `Ideology, Constraint, Stability`
+   * Subtitle: `How mass political belief systems are measured, structured, and transformed over time`
+   * Short paragraph:
+
+     > This research programme examines how ideological belief systems are operationalized, how many dimensions they contain, how symbolic ideological labels map onto policy beliefs, and whether mass political attitudes in the United States have become more structured over time.
+
+   Buttons:
+
+   * `View the papers`
+   * `Read the programme overview`
+   * `Contact / collaborate`
+
+2. **Programme thesis**
+   Use a concise explanatory block:
+
+   > Across four connected papers, we argue that ideology should not be treated as either a single fixed dimension or a random collection of issue attitudes. Instead, ideology is best understood as a historically evolving and partially bundled system: multidimensional in its issue content, structured by higher-order political alignments, and increasingly organized by the broader political environment.
+
+3. **Four-paper architecture**
+   Display four cards in a 2x2 grid:
+
+   * Measuring Ideology
+   * Boundless but Bundled
+   * Evolving Constraint
+   * Substantive Basis
+
+   Each card should include:
+
+   * title
+   * short role label
+   * 2–3 sentence summary
+   * status
+   * button to paper page
+
+4. **Conceptual map**
+   Show a visual sequence or network:
+
+   ```
+   Measurement practices
+          ↓
+   Dimensionality and latent structure
+          ↓
+   Historical structuration of mass attitudes
+          ↓
+   Symbolic identification and political behavior
+   ```
+
+   Alternative network:
+
+   * Measurement heterogeneity
+   * Dimensionality
+   * Constraint
+   * Symbolic alignment
+   * Temporal stability
+   * Political behavior
+
+5. **Core concepts**
+   Brief glossary-like cards:
+
+   * Operational ideology
+   * Symbolic ideology
+   * Attitude constraint
+   * Dimensionality
+   * Symbolic–operational correspondence
+   * Temporal persistence
+   * Ideological structuration
+
+6. **Featured paper**
+   Feature **Evolving Constraint in the American Public** as the central current project:
+
+   > The focal paper asks whether American mass political attitudes have become more structured over time. It distinguishes three signatures of ideological structuration: issue-position bundling, symbolic–operational alignment, and temporal persistence.
+
+7. **Footer**
+   Include:
+
+   * Authors / team
+   * Institution: Utrecht University where relevant
+   * Contact placeholder
+   * Draft status
+   * GitHub / OSF placeholders if not yet available
+
+---
+
+### 6.2 Papers index page: `/papers/`
+
+Purpose: list all manuscripts clearly.
+
+Create a filterable or grouped list. Simpler is fine.
+
+Recommended groups:
+
+1. **Measurement and construct validity**
+
+   * Measuring Ideology
+
+2. **Dimensionality and modelling**
+
+   * Boundless but Bundled
+
+3. **Historical change in mass belief systems**
+
+   * Evolving Constraint
+
+4. **Symbolic ideology and political behavior**
+
+   * Substantive Basis
+
+Each paper entry should include:
+
+* Title
+* Authors
+* Draft date
+* Status
+* Short abstract or summary
+* Links:
+
+  * Details
+  * PDF, if available
+  * Code, forthcoming
+  * Data, forthcoming
+  * Preprint, forthcoming
+
+---
+
+### 6.3 Individual paper page template: `/papers/[slug]/`
+
+Each paper page should have:
+
+1. Title
+2. Author list
+3. Status badge
+4. Draft date
+5. One-paragraph summary
+6. “What this paper contributes” section
+7. “How it connects to the programme” section
+8. Key findings / claims
+9. Figures section if figures are available
+10. Citation placeholder
+11. Download / links section
+12. Related papers
+
+---
+
+## 7. Paper metadata and page content
+
+Create a content data file or Markdown collection for the four papers. Suggested structure:
+
+```ts
+type Paper = {
+  slug: string;
+  title: string;
+  shortTitle: string;
+  authors: string[];
+  date: string;
+  status: string;
+  role: string;
+  summary: string;
+  contribution: string[];
+  keyClaims: string[];
+  cautions: string[];
+  pdf?: string;
+  code?: string;
+  data?: string;
+  preprint?: string;
+  related?: string[];
+};
+```
+
+### 7.1 Paper 1: Evolving Constraint
+
+Slug:
+
+`evolving-constraint`
+
+Title:
+
+`Evolving Constraint in the American Public`
+
+Authors:
+
+`Flávio Azevedo`, `Lucas de Abreu`, `Philip Warncke`
+
+Date:
+
+`July 2026 draft`
+
+Status:
+
+`Working paper`
+
+Role label:
+
+`Historical change in ideological structuration`
+
+Summary:
+
+> This paper examines whether political attitude constraint in the United States has strengthened over time. It distinguishes three empirically related but conceptually distinct signatures of ideological structuration: the degree to which policy-position items covary with one another, the degree to which symbolic liberal–conservative self-placement corresponds to operational policy beliefs, and the degree to which issue positions and latent ideology estimates remain stable when respondents are re-interviewed over time.
+
+Contribution bullets:
+
+* Develops a three-part framework for studying the historical evolution of mass ideological structuration.
+* Uses repeated cross-sectional ANES data to estimate attitude constraint from 1988 to 2020.
+* Compares all available issue batteries with a common seven-item battery to address item-composition concerns.
+* Estimates symbolic–operational correspondence between liberal–conservative self-placement and latent operational ideology.
+* Uses ANES and Voter Study panel data to assess the temporal consistency of issue responses, additive ideology scales, and latent ideology factors.
+* Shows that issue positions appear increasingly bundled, increasingly anchored to ideological labels, and increasingly temporally persistent.
+
+Key claims:
+
+* Mass political attitudes in the United States appear more structured today than in the late twentieth century.
+* The increase is visible across multiple metrics: average inter-item correlations, first-eigenvalue variance, and average correlational path strength.
+* The trend is not reducible to the use of one particular metric.
+* Conditional analyses suggest that increasing structure is not fully accounted for by party identification, though partisanship is part of the broader structuring process.
+* The paper should frame this as increasing ideological structuration, not simply increasing individual sophistication.
+* The paper should distinguish constraint from polarization.
+
+Cautions:
+
+* Do not claim that rising constraint proves that citizens have become more politically knowledgeable.
+* Do not equate constraint with polarization.
+* Do not present all available item analyses as fully comparable across years without caveats about measurement drift.
+* Treat panel comparisons as triangulating evidence, because panel batteries differ across historical periods.
+* Flag that symbolic–operational correspondence and temporal stability are related to, but not identical with, classic Converse-style constraint.
+
+Recommended figure cards if figures are extracted:
+
+* `Cross-sectional constraint metrics`
+* `Constraint metrics net of party identification`
+* `Symbolic–operational correspondence`
+* `Panel consistency of issue positions and latent ideology`
+
+---
+
+### 7.2 Paper 2: Measuring Ideology
+
+Slug:
+
+`measuring-ideology`
+
+Title:
+
+`Measuring Ideology: Current Practices, Consequences, and Recommendations`
+
+Authors:
+
+`Flávio Azevedo`, `Deliah Wagner`, `Jisu Kim`, `Philip Warncke`, `Alexandra Zapko-Willmes`
+
+Date:
+
+`January 2026 draft`
+
+Status:
+
+`Draft manuscript`
+
+Role label:
+
+`Measurement practices and construct validity`
+
+Summary:
+
+> This paper examines how operational ideology, especially conservatism, has been measured across the social sciences. Drawing on a systematic review of more than 400 articles and detailed coding of 222 included papers, it documents substantial heterogeneity in ideological instruments, reporting practices, validation evidence, dimensionality choices, and substantive content. The paper argues that many findings about ideology may depend on how ideology is operationalized.
+
+Contribution bullets:
+
+* Catalogues hundreds of operational ideology measurement instances across psychology, political science, and related fields.
+* Documents incomplete reporting of scale wording, scoring, scale limits, item count, and validation practices.
+* Shows that many ideology measures are newly constructed, adapted, or assembled from public survey items.
+* Demonstrates limited content overlap among prominent conservatism scales using deductive and inductive content analysis.
+* Uses semantic embeddings to assess conceptual similarity among ideology scales and related constructs.
+* Examines the historical evolution of ideological measurement content.
+* Provides recommendations for more transparent and valid measurement practice.
+
+Key claims:
+
+* Ideology measures are often treated as interchangeable despite substantial differences in content.
+* Prominent conservatism scales show weak thematic overlap.
+* Many scales labelled as measuring the same construct may capture different substantive domains.
+* Incomplete reporting undermines reproducibility, construct validity, and cumulative inference.
+* Measurement choices are not neutral: they shape what researchers conclude about ideology.
+
+Cautions:
+
+* Do not present the paper as a simple attack on all ideology research.
+* Emphasize that measurement heterogeneity can be legitimate when linked to clear constructs, populations, and inferential goals.
+* Avoid claiming that no ideology measure is valid.
+* The problem is insufficient transparency, validation, and construct alignment.
+
+Recommended page emphasis:
+
+This page should serve as the methodological foundation of the programme. It should help visitors understand why the other papers are careful about distinguishing operational ideology, symbolic ideology, dimensionality, and historical change.
+
+---
+
+### 7.3 Paper 3: Boundless but Bundled
+
+Slug:
+
+`boundless-but-bundled`
+
+Title:
+
+`Boundless but Bundled: Modelling Quasi-Infinite Dimensions in Ideological Space`
+
+Authors:
+
+`Philip Warncke`, `Flávio Azevedo`
+
+Date:
+
+`June 2026 draft`
+
+Status:
+
+`Working paper`
+
+Role label:
+
+`Dimensionality and hierarchical modelling`
+
+Summary:
+
+> This paper asks how many latent ideological dimensions should be extracted from policy-position data. Using extensive sensitivity analyses with ANES and CCES data, it shows that the estimated number of ideological dimensions grows as additional issue items are included. Yet these dimensions are not arbitrary or independent: they are generally positively correlated. The paper proposes a Bayesian hierarchical latent-variable framework that treats ideology as a higher-order construct expressed through correlated lower-order issue domains.
+
+Contribution bullets:
+
+* Demonstrates that the “optimal” number of ideological dimensions depends strongly on how many issue-position items researchers include.
+* Shows that ideological dimensionality does not behave like psychometrically more bounded constructs such as personality.
+* Finds that lower-order ideological factors are usually positively correlated, suggesting partial integration rather than complete fragmentation.
+* Reconciles unidimensional and multidimensional accounts of ideology through a hierarchical modelling framework.
+* Allows researchers to estimate both general ideological orientation and domain-specific ideological subdimensions.
+* Provides conceptual and methodological tools for studying ideology without forcing a false choice between one-dimensional and multidimensional models.
+
+Key claims:
+
+* Ideological dimensionality is item-dependent and effectively unbounded under broader issue sampling.
+* More items do not simply increase measurement precision; they can introduce additional latent domains.
+* Most ideological factors remain positively correlated, meaning ideology is “bundled” even when it is multidimensional.
+* A hierarchical model better represents ideology as both general and domain-specific.
+
+Cautions:
+
+* Avoid saying ideology is literally infinite-dimensional.
+* Use “effectively unbounded under expanding item inclusion” rather than metaphysical claims of infinity.
+* Avoid implying that unidimensional measures are always wrong.
+* Avoid implying that multidimensional models are always superior.
+* Emphasize that the appropriate level of dimensionality depends on the research question.
+
+Potential title adjustment:
+
+Consider using `Unbounded but Bundled` rather than `Boundless but Bundled` if the authors want a more precise technical title. But keep the uploaded title unless instructed otherwise.
+
+Recommended visual:
+
+Create a conceptual diagram:
+
+```
+Policy items
+   ↓
+Lower-order issue domains
+   ↓
+Correlated ideological dimensions
+   ↓
+Higher-order ideological orientation
+```
+
+---
+
+### 7.4 Paper 4: Substantive Basis of Ideological Identification
+
+Slug:
+
+`substantive-basis`
+
+Title:
+
+`The Substantive Basis of Ideological Identification and its Behavioral Consequences in the United States`
+
+Authors:
+
+`Lucas de Abreu Maia`
+
+Potential note:
+
+`With contributions / collaboration under discussion`
+Do not add Flávio as author unless explicitly told by the user.
+
+Date:
+
+`March 2021 draft`
+
+Status:
+
+`Legacy draft under revision`
+
+Role label:
+
+`Symbolic ideology, identity, and political behavior`
+
+Summary:
+
+> This paper challenges the sharp distinction between issue-based and identity-based ideology. It argues that ideological labels such as “liberal”, “moderate”, and “conservative” can function as social identities while also carrying substantive attitudinal content. Using multiple panel surveys and ANES data, the paper examines the prevalence, stability, affective valence, policy correlates, and behavioral consequences of ideological identification in the United States.
+
+Contribution bullets:
+
+* Argues that the opposition between symbolic ideology and operational ideology is overstated.
+* Shows that ideological labels are widely used in the American public.
+* Examines the stability of ideological identification across multiple panel surveys.
+* Compares ideological identification with party identification.
+* Studies ideological affective polarization using feeling thermometer measures.
+* Shows that liberal, moderate, and conservative labels are associated with different average policy positions.
+* Examines the relationship between ideological identification and vote choice.
+
+Key claims:
+
+* Ideological identification has identity-like properties.
+* Ideological labels are not devoid of substantive meaning.
+* Symbolic ideology and operational ideology can mutually reinforce one another.
+* Ideology may be both identity-based and issue-based.
+
+Cautions:
+
+* The draft is older and should be labelled as under revision.
+* Avoid presenting the findings as fully updated to the present.
+* Avoid strong causal language unless the paper’s design supports it.
+* The paper should be framed as complementary to Evolving Constraint: it explains why symbolic labels matter, while Evolving Constraint examines whether symbolic–operational alignment has changed over time.
+
+---
+
+## 8. Concept pages
+
+In addition to paper pages, create a programme overview page.
+
+### 8.1 `/programme/`
+
+Title:
+
+`Programme overview`
+
+Purpose:
+
+Explain how the papers fit together.
+
+Suggested sections:
+
+1. **Why ideology remains difficult to study**
+
+   > Ideology is central to political psychology and political science, but its empirical status remains contested. Researchers disagree about whether mass ideology is coherent, how many dimensions it contains, whether ideological labels correspond to policy beliefs, and how much measurement choices shape substantive conclusions.
+
+2. **The four linked problems**
+   Create four problem blocks:
+
+   * Measurement problem
+   * Dimensionality problem
+   * Historical-change problem
+   * Symbolic-identification problem
+
+3. **Our integrative position**
+
+   > The programme treats ideology as a historically contingent, multidimensional, and partially integrated belief system. Rather than asking whether ideology is simply “real” or “illusory”, the papers ask how ideology is operationalized, under what conditions issue positions become bundled, and how symbolic labels become attached to policy content.
+
+4. **Research questions**
+   Use cards:
+
+   * How do scholars measure ideology in practice?
+   * Do ideology measures capture the same substantive content?
+   * How many dimensions are needed to represent operational ideology?
+   * Has mass attitude constraint increased over time?
+   * Do symbolic ideological labels map onto policy preferences?
+   * Are ideological identities stable and behaviorally consequential?
+
+5. **Conceptual diagram**
+   Include the architecture:
+
+   ```
+   Measurement heterogeneity
+      → dimensional ambiguity
+      → historical structuration
+      → symbolic anchoring
+      → political behavior
+   ```
+
+6. **Boundary conditions**
+   The site should explicitly say:
+
+   * The programme focuses mainly on mass ideology in the United States.
+   * The papers do not assume that U.S. ideological structures generalize globally.
+   * The programme distinguishes ideological constraint from polarization.
+   * The programme distinguishes symbolic labels from operational policy beliefs.
+   * The programme treats partisanship as part of the ideological structuring environment, not merely a nuisance variable.
+
+---
+
+### 8.2 `/concepts/`
+
+Create a glossary page.
+
+Include these entries:
+
+#### Operational ideology
+
+Concrete political beliefs, policy preferences, values, worldviews, or appraisals used to infer ideological orientation. In the narrower political-science sense, operational ideology often refers to summarized policy positions.
+
+#### Symbolic ideology
+
+Self-placement or identification with ideological labels such as liberal, conservative, left, right, or moderate.
+
+#### Attitude constraint
+
+The extent to which positions on different political issues are associated with one another. In a more constrained belief system, knowing a person’s position on one issue gives more information about their likely positions on other issues.
+
+#### Symbolic–operational correspondence
+
+The degree to which people’s ideological self-labels map onto their concrete policy positions or operational ideological scores.
+
+#### Temporal persistence
+
+The extent to which people reproduce similar political attitudes or ideological scores when re-interviewed over time.
+
+#### Ideological dimensionality
+
+The number of latent dimensions needed to represent variation in political beliefs or policy positions.
+
+#### Ideological structuration
+
+A broader term for the historical and systemic organization of political beliefs, including issue bundling, symbolic anchoring, and temporal persistence.
+
+#### Measurement drift
+
+Changes over time in the meaning, content, or salience of items used to measure ideology.
+
+#### Partisan sorting
+
+The process by which party identification, ideological labels, issue positions, and social identities become increasingly aligned.
+
+#### Polarization
+
+Increasing distance, extremity, affective hostility, or group separation. This is related to but distinct from constraint.
+
+---
+
+## 9. Design requirements
+
+### Tone
+
+Use sober, precise academic language. Avoid hype, marketing copy, or exaggerated claims.
+
+Good tone:
+
+* “This programme examines…”
+* “The papers suggest…”
+* “The evidence is consistent with…”
+* “The analyses distinguish…”
+* “The project treats ideology as…”
+
+Avoid:
+
+* “Groundbreaking”
+* “Revolutionary”
+* “Proves once and for all”
+* “Definitive answer”
+* “Solves ideology”
+
+### Visual identity
+
+Suggested palette:
+
+* Background: off-white / warm gray
+* Text: near-black / slate
+* Accent 1: deep navy
+* Accent 2: muted burgundy or rust
+* Accent 3: muted gold for highlights
+* Cards: white with subtle borders
+* Avoid bright, high-saturation palettes
+
+Typography:
+
+* Headings: clean serif or academic-feeling sans-serif
+* Body: highly readable sans-serif
+* Use strong hierarchy and generous spacing
+
+Suggested font pairings:
+
+* `Inter` + `Source Serif 4`
+* `IBM Plex Sans` + `IBM Plex Serif`
+* `Atkinson Hyperlegible` for accessibility if desired
+
+Layout:
+
+* Max content width around 1100–1200px.
+* Article pages should have narrower readable text width around 720–820px.
+* Use sticky or simple top nav.
+* Mobile-first responsive layout.
+
+Navigation:
+
+Top nav:
+
+* Overview
+* Papers
+* Concepts
+* Methods / Data
+* Team
+* Contact
+
+Footer:
+
+* Project title
+* Draft status
+* Contact
+* Institutional affiliation
+* Links placeholders
+
+---
+
+## 10. Accessibility and usability
+
+Implement:
+
+* Semantic HTML headings.
+* Keyboard navigable links/buttons.
+* Visible focus states.
+* Good color contrast.
+* Alt text for all figures.
+* Avoid relying on color alone to communicate meaning.
+* Responsive design.
+* Print-friendly article pages if easy.
+* PDF links should indicate file type.
+
+If using icons, include aria labels or decorative-hidden attributes.
+
+---
+
+## 11. Suggested file structure for Astro
+
+If using Astro, create something like:
+
+```txt
+/
+├── public/
+│   ├── papers/
+│   │   ├── evolving-constraint.pdf
+│   │   ├── measuring-ideology.pdf
+│   │   ├── boundless-but-bundled.pdf
+│   │   └── substantive-basis.pdf
+│   ├── figures/
+│   │   ├── evolving-constraint-metrics.png
+│   │   ├── boundless-dimensionality.png
+│   │   └── ...
+│   └── robots.txt
+├── src/
+│   ├── components/
+│   │   ├── Layout.astro
+│   │   ├── Header.astro
+│   │   ├── Footer.astro
+│   │   ├── PaperCard.astro
+│   │   ├── ConceptCard.astro
+│   │   ├── StatusBadge.astro
+│   │   ├── ProgrammeMap.astro
+│   │   └── FigureCard.astro
+│   ├── content/
+│   │   └── papers/
+│   │       ├── evolving-constraint.md
+│   │       ├── measuring-ideology.md
+│   │       ├── boundless-but-bundled.md
+│   │       └── substantive-basis.md
+│   ├── data/
+│   │   ├── concepts.ts
+│   │   └── siteConfig.ts
+│   ├── layouts/
+│   │   └── PaperLayout.astro
+│   ├── pages/
+│   │   ├── index.astro
+│   │   ├── programme.astro
+│   │   ├── concepts.astro
+│   │   ├── methods.astro
+│   │   ├── team.astro
+│   │   ├── contact.astro
+│   │   └── papers/
+│   │       ├── index.astro
+│   │       └── [slug].astro
+│   └── styles/
+│       └── global.css
+├── astro.config.mjs
+├── package.json
+└── README.md
+```
+
+---
+
+## 12. Methods / Data page
+
+Create `/methods/`.
+
+This page should describe methods at a high level without overwhelming visitors.
+
+Sections:
+
+### Measurement review
+
+* Systematic review of ideology measurement practices.
+* Coding of scale properties, reporting practices, validation evidence, and item content.
+* Content analysis and semantic similarity analyses.
+
+### Dimensionality analyses
+
+* Sensitivity analyses using policy-position item batteries.
+* Dimensionality detection.
+* Comparison between ideology and personality-like constructs.
+* Hierarchical latent-variable modelling.
+
+### Historical constraint analyses
+
+* Repeated cross-sectional ANES analyses.
+* Metrics:
+
+  * average inter-item correlation
+  * first eigenvalue / variance explained
+  * average correlational path strength
+* Symbolic–operational correspondence models.
+* Panel consistency analyses using ANES and Voter Study data.
+
+### Symbolic ideology analyses
+
+* Panel stability of ideological identification.
+* Affective valence / feeling thermometer analyses.
+* Association with policy attitudes and vote choice.
+
+### Open science commitments
+
+Add a section:
+
+> Data, analysis code, and reproducible materials will be made available where permitted by data-use agreements and manuscript status.
+
+Do not claim data/code are already open unless links exist.
+
+---
+
+## 13. Team page
+
+Create `/team/`.
+
+Include:
+
+### Flávio Azevedo
+
+Role:
+`Assistant Professor, Utrecht University; Director of FORRT`
+
+Short bio:
+
+> Flávio Azevedo is an assistant professor at Utrecht University working at the intersection of political psychology, open science, metascience, and social justice. His research examines ideology, political attitudes, scientific reform, and the social organization of knowledge.
+
+### Philip Warncke
+
+Role:
+`University of Limerick`
+
+Short bio placeholder:
+
+> Philip Warncke works on political ideology, public opinion, and quantitative modelling of ideological structure.
+
+### Lucas de Abreu Maia
+
+Role:
+`Political scientist`
+
+Short bio placeholder:
+
+> Lucas de Abreu Maia works on ideological identification, public opinion, and political behavior in the United States.
+
+### Other contributors
+
+Include the Measuring Ideology coauthors:
+
+* Deliah Wagner
+* Jisu Kim
+* Alexandra Zapko-Willmes
+
+Use “Contributor information forthcoming” where bios are unknown.
+
+Do not invent affiliations beyond those provided in the uploaded files.
+
+---
+
+## 14. Contact page
+
+Create `/contact/`.
+
+Suggested copy:
+
+> For questions about the project, collaboration, data/code availability, or manuscript access, please contact Flávio Azevedo.
+
+Add placeholder email:
+
+`f.a.azevedo@uu.nl`
+
+Also include:
+
+* Utrecht University profile placeholder
+* ORCID placeholder
+* GitHub placeholder
+* OSF placeholder
+
+Do not invent links unless available in repo or provided by user.
+
+---
+
+## 15. Homepage copy draft
+
+Use or adapt this.
+
+Hero:
+
+> **Ideology, Constraint, Stability**
+>
+> A research programme on how mass political belief systems are measured, structured, and transformed over time.
+
+Intro:
+
+> Ideology is central to political psychology and political science, yet scholars continue to disagree about what ideology is, how it should be measured, how many dimensions it contains, and whether ordinary citizens hold coherent political belief systems. This project addresses these questions through four connected papers on ideological measurement, dimensionality, constraint, symbolic identification, and political behavior.
+
+Programme thesis:
+
+> The project treats ideology as a historically contingent and partially bundled belief system. Political attitudes are not reducible to one timeless left–right scale, but neither are they random or disconnected. Instead, ideological structure depends on the issues researchers sample, the political environment citizens inhabit, and the level of abstraction at which ideology is modelled.
+
+Featured paper:
+
+> **Evolving Constraint in the American Public** asks whether mass political attitudes in the United States have become more structured over time. The paper distinguishes three signatures of ideological structuration: issue-position bundling, symbolic–operational alignment, and temporal persistence.
+
+---
+
+## 16. Paper-card copy
+
+### Measuring Ideology card
+
+Title:
+`Measuring Ideology`
+
+Role:
+`Measurement practices and construct validity`
+
+Text:
+
+> How do scholars actually measure ideology? This paper maps the heterogeneous instruments, reporting practices, validation strategies, and substantive domains used to operationalize conservatism and related ideological constructs across the social sciences.
+
+### Boundless but Bundled card
+
+Title:
+`Boundless but Bundled`
+
+Role:
+`Dimensionality and hierarchical modelling`
+
+Text:
+
+> How many dimensions does operational ideology contain? This paper shows that estimated ideological dimensionality grows as more policy items are included, while lower-order dimensions remain positively correlated and can be modelled as part of a higher-order ideological structure.
+
+### Evolving Constraint card
+
+Title:
+`Evolving Constraint`
+
+Role:
+`Historical change in mass belief systems`
+
+Text:
+
+> Has the American public become more ideologically structured over time? This paper examines changes in issue-position constraint, symbolic–operational correspondence, and panel stability across repeated cross-sectional and panel data.
+
+### Substantive Basis card
+
+Title:
+`Substantive Basis of Ideological Identification`
+
+Role:
+`Symbolic ideology and political behavior`
+
+Text:
+
+> Are ideological labels merely symbolic identities, or do they carry substantive policy meaning? This paper examines the prevalence, stability, affective valence, attitudinal correlates, and behavioral consequences of liberal, moderate, and conservative identification.
+
+---
+
+## 17. Visual components to build
+
+### 17.1 ProgrammeMap component
+
+A responsive diagram with four connected blocks:
+
+1. `Measurement`
+
+   * How is ideology operationalized?
+
+2. `Dimensionality`
+
+   * How many ideological dimensions are implied by policy-position data?
+
+3. `Constraint and stability`
+
+   * Are issue positions increasingly bundled, symbolically anchored, and temporally persistent?
+
+4. `Identification and behavior`
+
+   * Do ideological labels carry substantive and behavioral consequences?
+
+Use arrows on desktop. On mobile, stack vertically.
+
+### 17.2 PaperCard component
+
+Props:
+
+* title
+* role
+* summary
+* status
+* href
+* accent
+
+### 17.3 StatusBadge component
+
+Statuses:
+
+* Working paper
+* Draft manuscript
+* Under revision
+* Forthcoming
+* Published
+
+Style badges subtly. Avoid bright colors.
+
+### 17.4 ConceptCard component
+
+For glossary concepts.
+
+### 17.5 FigureCard component
+
+For selected visual summaries.
+
+Fields:
+
+* image
+* title
+* caption
+* source paper
+* alt text
+
+If images are not available, render a placeholder with text:
+`Figure preview forthcoming`
+
+---
+
+## 18. Content guardrails
+
+The site must avoid these problems:
+
+1. **Do not imply publication**
+   Use “draft”, “working paper”, “under revision”, unless final publication details exist.
+
+2. **Do not overstate causal claims**
+   Use “associated with”, “consistent with”, “suggests”, unless the manuscript design supports causal inference.
+
+3. **Do not equate constraint with polarization**
+   Include an explicit note somewhere:
+
+   > Constraint refers to the organization of issue positions, not necessarily ideological extremity or affective hostility.
+
+4. **Do not erase multidimensionality**
+   The site should not say ideology is simply one dimension. The programme’s distinctive claim is that ideology is partially bundled and hierarchically structured.
+
+5. **Do not erase historical contingency**
+   Emphasize that issue content, salience, and measurement meaning shift over time.
+
+6. **Do not present U.S. findings as universal**
+   State that the empirical focus is primarily the United States.
+
+7. **Do not treat partisanship as only a nuisance variable**
+   Partisanship should be described as part of the structuring environment, not merely something to “control away.”
+
+---
+
+## 19. SEO and metadata
+
+For each page, add:
+
+* title
+* description
+* canonical placeholder if known
+* Open Graph tags
+* Twitter card tags
+
+Site description:
+
+> A research programme on ideological measurement, dimensionality, constraint, symbolic identification, and the historical structuration of mass political belief systems.
+
+Keywords:
+
+* ideology
+* political psychology
+* public opinion
+* attitude constraint
+* symbolic ideology
+* operational ideology
+* political behavior
+* ideological dimensionality
+* measurement
+* mass politics
+
+If `PUBLIC_RELEASE = false`, keep `noindex`.
+
+---
+
+## 20. README requirements
+
+Create a clear `README.md` with:
+
+1. Project description.
+2. Stack used.
+3. How to install dependencies.
+4. How to run locally.
+5. How to build.
+6. How to add a new paper.
+7. How to update paper metadata.
+8. How to switch from draft/private to public release.
+9. Deployment notes for GitHub Pages / Netlify / Vercel.
+
+Example commands if Astro:
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+```
+
+---
+
+## 21. Acceptance criteria
+
+The work is complete when:
+
+* The site builds without errors.
+* The home page clearly explains the research programme.
+* All four paper pages exist.
+* The paper index page exists.
+* The programme overview page exists.
+* The concepts/glossary page exists.
+* The methods page exists.
+* The team/contact pages exist.
+* Draft/public release setting works.
+* The site is responsive on mobile and desktop.
+* There are no obviously broken internal links.
+* PDF links either work or are visibly labelled as forthcoming.
+* The README explains how to maintain the site.
+* The design is clean, sober, and academic.
+* The text does not overclaim publication status or empirical certainty.
+
+---
+
+## 22. Suggested implementation sequence
+
+1. Inspect repo and identify stack.
+2. If no stack exists, initialize Astro static site.
+3. Create global layout, header, footer, CSS variables, typography.
+4. Create paper metadata/content files.
+5. Build home page.
+6. Build papers index and dynamic paper pages.
+7. Build programme overview page.
+8. Build concepts page.
+9. Build methods page.
+10. Build team and contact pages.
+11. Add draft/public release logic.
+12. Add PDF assets if available.
+13. Add figure assets if easy; otherwise add placeholders.
+14. Test responsive design.
+15. Run build.
+16. Update README.
+17. Provide final summary of changed files and remaining placeholders.
+
+---
+
+## 23. Final note for Codex
+
+The priority is not flashy design. The priority is conceptual clarity.
+
+This website should make it immediately clear that the four papers form one coherent programme:
+
+* **Measuring Ideology** explains why measurement practices matter.
+* **Boundless but Bundled** explains why ideology cannot be reduced to a fixed number of dimensions.
+* **Evolving Constraint** explains how mass political attitudes may have become more structured over time.
+* **Substantive Basis** explains why symbolic ideological labels can still carry substantive political meaning.
+
+Build the site so that a reader understands the architecture of the research programme within 60 seconds of landing on the homepage.
